@@ -13,6 +13,8 @@ def build_line() -> str:
         raise ValueError(f"line is {len(line)} chars, gate is 1-{MAX_CHARS}")
     if "\n" in line or not line.strip():
         raise ValueError("line must be one non-empty line")
+    if line != line.strip() or "  " in line or "\t" in line:
+        raise ValueError("line has stray whitespace")
     return line
 
 
